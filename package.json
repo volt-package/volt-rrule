@@ -10,13 +10,22 @@
       "import": "./dist/index.esm.js",
       "require": "./dist/index.cjs.js",
       "types": "./dist/index.d.ts"
+    },
+    "./core": {
+      "import": "./dist/core-only.esm.js",
+      "require": "./dist/core-only.cjs.js",
+      "types": "./dist/core-only.d.ts"
     }
   },
   "type": "module",
   "scripts": {
-    "build": "bun build ./src/index.ts --outdir ./dist/esm --target browser --format esm && bun build ./src/index.ts --outdir ./dist/cjs --target browser --format cjs && bun run build:types && bun run postbuild",
-    "build:prod": "bun build ./src/index.ts --outdir ./dist/esm --target browser --format esm --minify && bun build ./src/index.ts --outdir ./dist/cjs --target browser --format cjs --minify && bun run build:types && bun run postbuild",
-    "postbuild": "mv ./dist/esm/index.js ./dist/index.esm.js 2>/dev/null || true && mv ./dist/cjs/index.js ./dist/index.cjs.js 2>/dev/null || true && rm -rf ./dist/esm ./dist/cjs 2>/dev/null || true",
+    "build": "bun run build:full && bun run build:core && bun run build:types && bun run postbuild",
+    "build:full": "bun build ./src/index.ts --outdir ./dist/esm --target browser --format esm && bun build ./src/index.ts --outdir ./dist/cjs --target browser --format cjs",
+    "build:core": "bun build ./src/core-only.ts --outdir ./dist/core-esm --target browser --format esm && bun build ./src/core-only.ts --outdir ./dist/core-cjs --target browser --format cjs",
+    "build:prod": "bun run build:full:prod && bun run build:core:prod && bun run build:types && bun run postbuild",
+    "build:full:prod": "bun build ./src/index.ts --outdir ./dist/esm --target browser --format esm --minify && bun build ./src/index.ts --outdir ./dist/cjs --target browser --format cjs --minify",
+    "build:core:prod": "bun build ./src/core-only.ts --outdir ./dist/core-esm --target browser --format esm --minify && bun build ./src/core-only.ts --outdir ./dist/core-cjs --target browser --format cjs --minify",
+    "postbuild": "mv ./dist/esm/index.js ./dist/index.esm.js 2>/dev/null || true && mv ./dist/cjs/index.js ./dist/index.cjs.js 2>/dev/null || true && mv ./dist/core-esm/core-only.js ./dist/core-only.esm.js 2>/dev/null || true && mv ./dist/core-cjs/core-only.js ./dist/core-only.cjs.js 2>/dev/null || true && rm -rf ./dist/esm ./dist/cjs ./dist/core-esm ./dist/core-cjs 2>/dev/null || true",
     "build:types": "bunx tsc --declaration --emitDeclarationOnly --outDir ./dist --noEmit false || true",
     "lint": "eslint src/",
     "lint:fix": "eslint src/ --fix",

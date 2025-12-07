@@ -9,7 +9,6 @@ import { parseRRule } from './parser';
 import { RRuleIterator } from './iterator';
 import { SafetyController } from './safetyLimits';
 import { LRUCache } from './cache';
-import { toText as convertToText } from './toText';
 
 // Global cache for parsed RRULE strings
 const globalCache = new LRUCache(100);
@@ -118,13 +117,6 @@ export class RRule {
    */
   getOptions(): Readonly<RRuleOptions> {
     return { ...this.options };
-  }
-
-  /**
-   * Convert to human-readable text
-   */
-  toText(options?: { language?: 'en' | 'ko' }): string {
-    return convertToText(this.options, options);
   }
 
   /**

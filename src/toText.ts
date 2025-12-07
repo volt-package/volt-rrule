@@ -3,37 +3,21 @@
  */
 
 import type { RRuleOptions, Frequency, Weekday } from './types';
+import type { RRule } from './core';
 
 interface ToTextOptions {
   language?: 'en' | 'ko';
 }
 
-const WEEKDAY_NAMES: { [key in Weekday]: { en: string; ko: string } } = {
-  MO: { en: 'Monday', ko: '월요일' },
-  TU: { en: 'Tuesday', ko: '화요일' },
-  WE: { en: 'Wednesday', ko: '수요일' },
-  TH: { en: 'Thursday', ko: '목요일' },
-  FR: { en: 'Friday', ko: '금요일' },
-  SA: { en: 'Saturday', ko: '토요일' },
-  SU: { en: 'Sunday', ko: '일요일' },
-};
+const WEEKDAY_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const WEEKDAY_KO = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+const WEEKDAY_MAP: { [key in Weekday]: number } = { SU: 0, MO: 1, TU: 2, WE: 3, TH: 4, FR: 5, SA: 6 };
 
-const MONTH_NAMES: { [key: number]: { en: string; ko: string } } = {
-  1: { en: 'January', ko: '1월' },
-  2: { en: 'February', ko: '2월' },
-  3: { en: 'March', ko: '3월' },
-  4: { en: 'April', ko: '4월' },
-  5: { en: 'May', ko: '5월' },
-  6: { en: 'June', ko: '6월' },
-  7: { en: 'July', ko: '7월' },
-  8: { en: 'August', ko: '8월' },
-  9: { en: 'September', ko: '9월' },
-  10: { en: 'October', ko: '10월' },
-  11: { en: 'November', ko: '11월' },
-  12: { en: 'December', ko: '12월' },
-};
+const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTH_KO = ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'];
 
-export function toText(options: RRuleOptions, config: ToTextOptions = {}): string {
+export function toText(input: RRuleOptions | RRule, config: ToTextOptions = {}): string {
+  const options = 'getOptions' in input ? input.getOptions() : input;
   const lang = config.language || 'en';
 
   if (lang === 'ko') {
@@ -79,13 +63,13 @@ function toTextEn(options: RRuleOptions): string {
 
   // BYMONTH
   if (options.byMonth && options.byMonth.length > 0) {
-    const months = options.byMonth.map((m) => MONTH_NAMES[m].en).join(', ');
+    const months = options.byMonth.map((m) => MONTH_EN[m - 1]).join(', ');
     parts.push(`in ${months}`);
   }
 
   // BYDAY
   if (options.byDay && options.byDay.length > 0) {
-    const days = options.byDay.map((d) => WEEKDAY_NAMES[d].en).join(', ');
+    const days = options.byDay.map((d) => WEEKDAY_EN[WEEKDAY_MAP[d]]).join(', ');
 
     // Check if BYSETPOS is present (e.g., "last Monday")
     if (options.bySetPos && options.bySetPos.length === 1) {
@@ -173,13 +157,13 @@ function toTextKo(options: RRuleOptions): string {
 
   // BYMONTH
   if (options.byMonth && options.byMonth.length > 0) {
-    const months = options.byMonth.map((m) => MONTH_NAMES[m].ko).join(', ');
+    const months = options.byMonth.map((m) => MONTH_KO[m - 1]).join(', ');
     parts.push(`${months}에`);
   }
 
   // BYDAY
   if (options.byDay && options.byDay.length > 0) {
-    const days = options.byDay.map((d) => WEEKDAY_NAMES[d].ko).join(', ');
+    const days = options.byDay.map((d) => WEEKDAY_KO[WEEKDAY_MAP[d]]).join(', ');
 
     // Check if BYSETPOS is present
     if (options.bySetPos && options.bySetPos.length === 1) {

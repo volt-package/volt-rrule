@@ -26,7 +26,7 @@ bun add @volt-package/rrule
 ### Basic Usage
 
 ```typescript
-import { RRule } from '@volt-package/rrule';
+import { RRule, toText } from '@volt-package/rrule';
 
 // Create from RRULE string
 const rrule = new RRule('FREQ=DAILY;COUNT=5');
@@ -44,8 +44,23 @@ const dates = rrule.all();
 console.log(dates);
 
 // Convert to natural language
-console.log(rrule.toText()); // "every day for 5 times"
-console.log(rrule.toText({ language: 'ko' })); // "매일 5회"
+console.log(toText(rrule)); // "every day for 5 times"
+console.log(toText(rrule, { language: 'ko' })); // "매일 5회"
+```
+
+### Optimized Import (Smaller Bundle)
+
+```typescript
+// Import core functionality only (no toText)
+// Bundle size: 4.4 KB (gzipped) vs 5.5 KB (full)
+import { RRule, RRuleSet } from '@volt-package/rrule/core';
+
+const rrule = new RRule('FREQ=DAILY;COUNT=5');
+const dates = rrule.all();
+
+// Import toText separately only if needed
+import { toText } from '@volt-package/rrule';
+console.log(toText(rrule));
 ```
 
 ### Lazy Evaluation (Recommended)
@@ -138,15 +153,21 @@ const workDays = set.all();
 ### 4. Natural Language Conversion
 
 ```typescript
+import { RRule, toText } from '@volt-package/rrule';
+
 const rrule = new RRule('FREQ=MONTHLY;BYDAY=FR;BYSETPOS=-1;COUNT=12');
 
 // English
-console.log(rrule.toText());
+console.log(toText(rrule));
 // "every month on the last Friday for 12 times"
 
 // Korean
-console.log(rrule.toText({ language: 'ko' }));
+console.log(toText(rrule, { language: 'ko' }));
 // "매월 마지막 금요일에 12회"
+
+// Or pass options directly
+console.log(toText({ freq: 'DAILY', count: 5 }));
+// "every day for 5 times"
 ```
 
 ### 5. Leap Year Correction (Korean Business Logic)
@@ -220,14 +241,24 @@ Returns first date
 ##### `between(after: Date, before: Date, includeEnds?: boolean): Date[]`
 Returns dates within range
 
-##### `toText(options?: { language?: 'en' | 'ko' }): string`
-Converts to natural language
-
 ##### `toString(): string`
 Converts to RRULE string
 
 ##### `getOptions(): Readonly<RRuleOptions>`
 Returns options object
+
+### Standalone Functions
+
+##### `toText(rrule: RRule | RRuleOptions, options?: { language?: 'en' | 'ko' }): string`
+Converts RRULE to natural language text
+
+```typescript
+import { RRule, toText } from '@volt-package/rrule';
+
+const rrule = new RRule('FREQ=DAILY;COUNT=5');
+console.log(toText(rrule)); // "every day for 5 times"
+console.log(toText(rrule, { language: 'ko' })); // "매일 5회"
+```
 
 ### RRuleOptions Interface
 
@@ -300,6 +331,9 @@ Output Date[]
 
 ## 📊 Performance
 
+- **Bundle Size**:
+  - Full bundle: 5.5 KB (gzipped) / 19 KB (minified)
+  - Core-only: 4.4 KB (gzipped) / 16 KB (minified) - 20% smaller
 - **Memory**: O(1) - Generator pattern usage
 - **Parsing**: LRU cache minimizes repeated parsing
 - **Computation**: Early exit prevents unnecessary calculations
