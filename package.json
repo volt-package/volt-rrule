@@ -74,5 +74,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "engines": {
+    "node": ">=16.0.0"
+  }
 }

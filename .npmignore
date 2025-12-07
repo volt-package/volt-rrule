@@ -1,0 +1,32 @@
+# Source files (only ship compiled dist)
+src/
+tests/
+*.test.ts
+
+# Config files
+tsconfig.json
+eslint.config.js
+.prettierrc
+.prettierignore
+bunfig.toml
+
+# Development files
+.git/
+.gitignore
+node_modules/
+coverage/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Build artifacts (keep only dist)
+*.tsbuildinfo
+.cache
+
+# CI/CD
+.github/
