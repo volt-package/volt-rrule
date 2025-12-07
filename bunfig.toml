@@ -1,0 +1,23 @@
+[install]
+# for better performance
+exact = false
+
+[test]
+preload = ["./tests/setup.ts"]
+
+[build]
+# Entry point
+root = "src"
+outdir = "dist"
+target = "browser"
+
+# Compile settings
+splitting = true
+sourcemap = "linked"
+
+[test]
+# Test root directory
+root = "tests"
+
+# TimeoutMs for each test
+timeout = 5000

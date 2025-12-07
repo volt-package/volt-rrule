@@ -1,0 +1,69 @@
+{
+  "name": "@volt-package/rrule",
+  "version": "0.1.0",
+  "description": "A secure and optimized RRULE (RFC 5545) parser with leap year correction support",
+  "main": "./dist/index.cjs.js",
+  "module": "./dist/index.esm.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.esm.js",
+      "require": "./dist/index.cjs.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "type": "module",
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist/esm --target browser --format esm && bun build ./src/index.ts --outdir ./dist/cjs --target browser --format cjs && bun run build:types && bun run postbuild",
+    "build:prod": "bun build ./src/index.ts --outdir ./dist/esm --target browser --format esm --minify && bun build ./src/index.ts --outdir ./dist/cjs --target browser --format cjs --minify && bun run build:types && bun run postbuild",
+    "postbuild": "mv ./dist/esm/index.js ./dist/index.esm.js 2>/dev/null || true && mv ./dist/cjs/index.js ./dist/index.cjs.js 2>/dev/null || true && rm -rf ./dist/esm ./dist/cjs 2>/dev/null || true",
+    "build:types": "bunx tsc --declaration --emitDeclarationOnly --outDir ./dist --noEmit false || true",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"tests/**/*.ts\"",
+    "test": "bun test tests/**/*.test.ts",
+    "test:watch": "bun test tests/**/*.test.ts --watch",
+    "prepack": "bun run build:prod"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/eslint": "^9.6.1",
+    "eslint": "^9.39.1",
+    "prettier": "^3.7.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1",
+    "vitest": "^1.0.0"
+  },
+  "keywords": [
+    "rrule",
+    "rfc5545",
+    "icalendar",
+    "recurring",
+    "schedule",
+    "calendar",
+    "secure",
+    "performance",
+    "zero-dependency",
+    "leap-year"
+  ],
+  "author": "snyung",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/volt-package/volt-rrule.git"
+  },
+  "homepage": "https://github.com/volt-package/volt-rrule#readme",
+  "bugs": {
+    "url": "https://github.com/volt-package/volt-rrule/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false
+}
