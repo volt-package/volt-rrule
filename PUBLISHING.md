@@ -14,8 +14,8 @@
 
 ### Files Included in Package
 - `dist/` - Compiled JavaScript and TypeScript declarations
-  - `index.esm.js` / `index.cjs.js` - Full bundle (5.5 KB gzipped)
-  - `core-only.esm.js` / `core-only.cjs.js` - Core bundle (4.4 KB gzipped)
+  - `index.esm.js` / `index.cjs` - Full bundle (5.5 KB gzipped)
+  - `core-only.esm.js` / `core-only.cjs` - Core bundle (4.4 KB gzipped)
   - `*.d.ts` - TypeScript type declarations
 - `README.md` - Documentation
 - `LICENSE` - MIT License
