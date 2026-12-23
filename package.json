@@ -2,18 +2,18 @@
   "name": "@volt-package/rrule",
   "version": "0.1.0",
   "description": "A secure and optimized RRULE (RFC 5545) parser with leap year correction support",
-  "main": "./dist/index.cjs.js",
+  "main": "./dist/index.cjs",
   "module": "./dist/index.esm.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "import": "./dist/index.esm.js",
-      "require": "./dist/index.cjs.js",
+      "require": "./dist/index.cjs",
       "types": "./dist/index.d.ts"
     },
     "./core": {
       "import": "./dist/core-only.esm.js",
-      "require": "./dist/core-only.cjs.js",
+      "require": "./dist/core-only.cjs",
       "types": "./dist/core-only.d.ts"
     }
   },
@@ -25,7 +25,7 @@
     "build:prod": "bun run build:full:prod && bun run build:core:prod && bun run build:types && bun run postbuild",
     "build:full:prod": "bun build ./src/index.ts --outdir ./dist/esm --target browser --format esm --minify && bun build ./src/index.ts --outdir ./dist/cjs --target browser --format cjs --minify",
     "build:core:prod": "bun build ./src/core-only.ts --outdir ./dist/core-esm --target browser --format esm --minify && bun build ./src/core-only.ts --outdir ./dist/core-cjs --target browser --format cjs --minify",
-    "postbuild": "mv ./dist/esm/index.js ./dist/index.esm.js 2>/dev/null || true && mv ./dist/cjs/index.js ./dist/index.cjs.js 2>/dev/null || true && mv ./dist/core-esm/core-only.js ./dist/core-only.esm.js 2>/dev/null || true && mv ./dist/core-cjs/core-only.js ./dist/core-only.cjs.js 2>/dev/null || true && rm -rf ./dist/esm ./dist/cjs ./dist/core-esm ./dist/core-cjs 2>/dev/null || true",
+    "postbuild": "mv ./dist/esm/index.js ./dist/index.esm.js 2>/dev/null || true && mv ./dist/cjs/index.js ./dist/index.cjs 2>/dev/null || true && mv ./dist/core-esm/core-only.js ./dist/core-only.esm.js 2>/dev/null || true && mv ./dist/core-cjs/core-only.js ./dist/core-only.cjs 2>/dev/null || true && rm -rf ./dist/esm ./dist/cjs ./dist/core-esm ./dist/core-cjs 2>/dev/null || true",
     "build:types": "bunx tsc --declaration --emitDeclarationOnly --outDir ./dist --noEmit false || true",
     "lint": "eslint src/",
     "lint:fix": "eslint src/ --fix",
